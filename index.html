@@ -46,7 +46,59 @@ footer{border-top:1px solid var(--line);padding:30px 12px;text-align:center;colo
 <div class="hero" id="top"><div class="eyebrow">THE SECOND EDITION • 2027</div><h1>ELSHOROUK<br><span>CHAMPIONS CUP</span></h1><p>من هنا تبدأ المنافسة، وهنا يُكتب تاريخ الأبطال. تابع الفرق والمباريات والنتائج والإحصائيات في مكان واحد.</p><div class="hero-actions"><a class="btn" href="#teams">استكشف البطولة</a><a class="btn ghost" href="#join">سجّل فريقك</a></div><p class="tagline">ONE CUP. ONE CHAMPION. ONE LEGACY.</p></div>
 <div class="wrap stats"><div class="stat"><b id="teamCount">0</b><span>فرق مشاركة</span></div><div class="stat"><b id="matchCount">0</b><span>مباريات مسجلة</span></div><div class="stat"><b id="playedCount">0</b><span>مباريات انتهت</span></div><div class="stat"><b id="goalCount">0</b><span>أهداف مسجلة</span></div></div>
 <section id="teams"><div class="wrap"><div class="section-head"><small>THE CONTENDERS</small><h2>الفرق المشاركة</h2><p>الفرق المعتمدة في البطولة.</p></div><div class="grid" id="teamsList"></div></div></section>
-<section id="table"><div class="wrap"><div class="section-head"><small>LEAGUE TABLE</small><h2>جدول الترتيب</h2><p>يُحدّث تلقائيًا من نتائج المباريات المسجلة.</p></div><div class="two-col"><div><h3 style="color:var(--gold)">المجموعة A</h3><div class="table-wrap"><table><thead><tr><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>نقاط</th></tr></thead><tbody id="groupA"></tbody></table></div></div><div><h3 style="color:var(--gold)">المجموعة B</h3><div class="table-wrap"><table><thead><tr><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>نقاط</th></tr></thead><tbody id="groupB"></tbody></table></div></div></div></div></section>
+<section id="table">
+<div class="wrap">
+<div class="section-head">
+<small>LEAGUE TABLE</small>
+<h2>جدول الترتيب</h2>
+<p>يُحدّث تلقائيًا من نتائج المباريات المسجلة.</p>
+</div>
+
+<div class="two-col">
+<div>
+<h3 style="color:var(--gold)">المجموعة A</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>نقاط</th></tr></thead>
+<tbody id="groupA"></tbody>
+</table>
+</div>
+</div>
+
+<div>
+<h3 style="color:var(--gold)">المجموعة B</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>نقاط</th></tr></thead>
+<tbody id="groupB"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="two-col">
+<div>
+<h3 style="color:var(--gold)">المجموعة C</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>نقاط</th></tr></thead>
+<tbody id="groupC"></tbody>
+</table>
+</div>
+</div>
+
+<div>
+<h3 style="color:var(--gold)">المجموعة D</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>الفريق</th><th>لعب</th><th>فاز</th><th>تعادل</th><th>خسر</th><th>له</th><th>عليه</th><th>نقاط</th></tr></thead>
+<tbody id="groupD"></tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section>
 <section id="matches"><div class="wrap"><div class="section-head"><small>FIXTURES & RESULTS</small><h2>المباريات والنتائج</h2><p>مواعيد المباريات والنتائج الرسمية.</p></div><div class="grid" id="matchesList"></div></div></section>
 <section id="scorers"><div class="wrap"><div class="section-head"><small>GOLDEN BOOT</small><h2>ترتيب الهدافين</h2><p>يُحسب من أهداف اللاعبين المسجلة في لوحة الإدارة.</p></div><div class="grid" id="scorersList"></div></div></section>
 <section id="awards"><div class="wrap"><div class="section-head"><small>INDIVIDUAL AWARDS</small><h2>الجوائز الفردية</h2></div><div class="grid" id="awardsList"></div></div></section>
@@ -102,7 +154,7 @@ function renderPublic(){
  document.getElementById('teamsList').innerHTML=teams.length?teams.map(t=>`<article class="card team"><div class="crest">${t.logo?`<img src="${esc(t.logo)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px">`:'⚽'}</div><div><h3>${esc(t.name)}</h3><p>المجموعة ${esc(t.group||'—')} ${t.coach?' • '+esc(t.coach):''}</p></div></article>`).join(''):'<div class="card empty">لم يتم اعتماد فرق بعد. سيتم الإعلان عنها قريبًا.</div>';
  function standings(g){let rows=teams.filter(t=>t.group===g).map(t=>{let p=0,gf=0,ga=0,pl=0,w=0,d=0,l=0;matches.filter(m=>m.done&&(m.home===t.name||m.away===t.name)).forEach(m=>{pl++;let own=m.home===t.name?+m.s1:+m.s2,opp=m.home===t.name?+m.s2:+m.s1;gf+=own;ga+=opp;if(own>opp){p+=3;w++}else if(own===opp){p++;d++}else l++});return {...t,p,gf,ga,pl,w,d,l}}).sort((a,b)=>b.p-a.p||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);
  document.getElementById('group'+g).innerHTML=rows.length?rows.map(t=>`<tr><td>${esc(t.name)}</td><td>${t.pl}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf}</td><td>${t.ga}</td><td><b>${t.p}</b></td></tr>`).join(''):'<tr><td colspan="8">لا توجد فرق في المجموعة</td></tr>'}
- standings('A');standings('B');
+ standings('A');standings('B');standings('C');standings('D');
  document.getElementById('matchesList').innerHTML=matches.length?matches.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(m=>`<article class="card"><div class="match"><div class="side"><b>${esc(m.home)}</b><small>${esc(m.date||'الموعد يحدد لاحقًا')} ${m.time?'• '+esc(m.time):''}</small></div><div class="score">${m.done?`${+m.s1} - ${+m.s2}`:'VS'}</div><div class="side"><b>${esc(m.away)}</b><small>${m.done?'انتهت المباراة':'مباراة قادمة'}</small></div></div><div class="status">${esc(m.stage||'مباراة البطولة')} ${m.venue?'• '+esc(m.venue):''} <span class="pill">${m.done?'نتيجة نهائية':'لم تبدأ'}</span></div></article>`).join(''):'<div class="card empty">سيتم الإعلان عن جدول المباريات قريبًا.</div>';
  const goals={};players.forEach(p=>goals[p.name]=(goals[p.name]||0)+(+p.goals||0));const scorers=Object.entries(goals).sort((a,b)=>b[1]-a[1]).slice(0,12);
  document.getElementById('scorersList').innerHTML=scorers.length?scorers.map((p,i)=>`<article class="card scorer"><div><span class="pill">#${i+1}</span> <b>${esc(p[0])}</b></div><strong>${p[1]} ⚽</strong></article>`).join(''):'<div class="card empty">سيظهر ترتيب الهدافين بعد تسجيل اللاعبين وأهدافهم.</div>';
@@ -123,7 +175,7 @@ function openForm(type,itemId){editing=itemId||null;const item=itemId?data[type=
  let title='',fields='';
  const input=(label,key,value='',kind='text',full=false)=>`<div class="field ${full?'full':''}"><label>${label}</label><input name="${key}" type="${kind}" value="${esc(value??'')}" ${kind==='number'?'min="0"':''}></div>`;
  const select=(label,key,options,value)=>`<div class="field"><label>${label}</label><select name="${key}">${options.map(o=>`<option value="${o[0]}" ${value===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>`;
- if(type==='team'){title='بيانات الفريق';fields=input('اسم الفريق *','name',item.name)+select('المجموعة','group',[['A','المجموعة A'],['B','المجموعة B']],item.group||'A')+input('اسم المدرب','coach',item.coach)+input('رابط صورة الشعار (اختياري)','logo',item.logo,'url',true)}
+ if(type==='team'){title='بيانات الفريق';fields=input('اسم الفريق *','name',item.name)+select('المجموعة','group',      [['A','المجموعة A'],['B','المجموعة B'],['C','المجموعة C'],['D','المجموعة D']]       ,item.group||'A')+input('اسم المدرب','coach',item.coach)+input('رابط صورة الشعار (اختياري)','logo',item.logo,'url',true)}
  if(type==='match'){title='بيانات المباراة';let opts=data.teams.map(t=>[t.name,t.name]);fields=select('الفريق الأول *','home',opts,item.home||'')+select('الفريق الثاني *','away',opts,item.away||'')+input('التاريخ','date',item.date,'date')+input('الوقت','time',item.time,'time')+input('الملعب','venue',item.venue)+input('المرحلة','stage',item.stage||'دور المجموعات')+input('نتيجة الفريق الأول','s1',item.s1??0,'number')+input('نتيجة الفريق الثاني','s2',item.s2??0,'number')+`<div class="field"><label>حالة المباراة</label><select name="done"><option value="false" ${!item.done?'selected':''}>قادمة / لم تنتهِ</option><option value="true" ${item.done?'selected':''}>انتهت (اعتماد النتيجة)</option></select></div>`}
  if(type==='player'){title='بيانات اللاعب';fields=input('اسم اللاعب *','name',item.name)+select('الفريق','team',[['','اختر الفريق'],...data.teams.map(t=>[t.name,t.name])],item.team||'')+input('عدد الأهداف','goals',item.goals??0,'number')}
  if(type==='award'){title='بيانات الجائزة';fields=input('اسم الجائزة *','title',item.title)+input('الفائز / الاسم','name',item.name,'text',true)}
