@@ -354,8 +354,32 @@ sb.channel('tournament-live')
 <script>
 function selectDivision(division) {
   localStorage.setItem('activeDivision', division);
-  document.getElementById('divisionMessage').textContent =
-    division === 'seniors' ? 'تم اختيار بطولة الكبار' : 'تم اختيار بطولة الصغيرين';
+
+  const site = document.getElementById('publicSite');
+  const selector = document.getElementById('divisionSelector');
+  const message = document.getElementById('divisionMessage');
+
+  if (site) site.style.display = 'block';
+
+  if (message) {
+    message.textContent = division === 'seniors'
+      ? 'تم اختيار بطولة الكبار'
+      : 'تم اختيار بطولة الناشئين';
+  }
+
+  document.querySelectorAll('.div-card').forEach(card => {
+    card.classList.remove('selected');
+  });
+
+  if (event && event.currentTarget) {
+    event.currentTarget.classList.add('selected');
+  }
+
+  if (selector) {
+    selector.style.display = 'none';
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
 
