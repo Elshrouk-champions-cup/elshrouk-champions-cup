@@ -42,6 +42,100 @@ footer{border-top:1px solid var(--line);padding:30px 12px;text-align:center;colo
 <nav><a href="#teams">الفرق</a><a href="#table">الترتيب</a><a href="#matches">المباريات</a><a href="#scorers">الهدافون</a><a href="#awards">الجوائز</a><a href="#news">الأخبار</a></nav>
 <div class="nav-actions"><button class="btn small ghost" id="adminOpen">لوحة الإدارة</button></div>
 </div></header>
+ <style>
+#divisionSelector{
+  padding:65px 15px;
+  text-align:center;
+  background:radial-gradient(ellipse at 50% 100%,#a97c2c25,transparent 65%),#090b0f;
+  overflow:hidden;
+}
+.div-title{
+  color:#e5bd68;
+  letter-spacing:4px;
+  font-size:11px;
+  font-weight:900;
+}
+.div-heading{
+  font-size:clamp(27px,5vw,42px);
+  margin:12px 0;
+  animation:fadeUp .8s ease both;
+}
+.div-desc{color:#9ca7b7;font-size:13px;margin-bottom:30px}
+.div-cards{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.div-card{
+  width:min(310px,100%);
+  padding:30px 20px;
+  border:1px solid #59482a;
+  border-radius:18px;
+  background:linear-gradient(145deg,#1c2430,#10151d);
+  color:white;
+  cursor:pointer;
+  transition:.35s ease;
+  animation:fadeUp .8s ease both;
+}
+.div-card:nth-child(2){animation-delay:.15s}
+.div-card:hover{
+  transform:translateY(-9px) scale(1.025);
+  border-color:#e5bd68;
+  box-shadow:0 15px 45px #e5bd6825;
+}
+.div-card.selected{
+  border-color:#e5bd68;
+  box-shadow:0 0 25px #e5bd6840;
+}
+.div-icon{font-size:38px;margin-bottom:12px}
+.div-card h3{color:#e5bd68;font-size:23px;margin:5px}
+.div-card p{color:#aab3c0;font-size:12px;margin:8px 0 18px}
+.div-enter{
+  display:inline-block;
+  padding:9px 22px;
+  border-radius:9px;
+  background:linear-gradient(135deg,#f0ce82,#c99a43);
+  color:#17130a;
+  font-weight:900;
+  font-size:12px;
+}
+#divisionMessage{
+  color:#e5bd68;
+  font-size:12px;
+  margin-top:22px;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+
+<section id="divisionSelector">
+  <div class="wrap">
+    <div class="div-title">ELSHOROUK CHAMPIONS CUP 2027</div>
+    <h2 class="div-heading">SELECT YOUR DIVISION</h2>
+    <p class="div-desc">Choose your competition and explore the tournament.</p>
+
+    <div class="div-cards">
+      <button class="div-card" onclick="selectDivision('seniors');this.classList.add('selected')">
+        <div class="div-icon">🏆</div>
+        <h3>SENIORS</h3>
+        <p>16 TEAMS · THE SENIOR COMPETITION</p>
+        <span class="div-enter">ENTER DIVISION →</span>
+      </button>
+
+      <button class="div-card" onclick="selectDivision('juniors');this.classList.add('selected')">
+        <div class="div-icon">⚽</div>
+        <h3>JUNIORS</h3>
+        <p>8 TEAMS · THE JUNIOR COMPETITION</p>
+        <span class="div-enter">ENTER DIVISION →</span>
+      </button>
+    </div>
+
+    <div id="divisionMessage">SELECT A DIVISION TO CONTINUE</div>
+  </div>
+</section>
 <main id="publicSite">
 <div class="hero" id="top"><div class="eyebrow">THE SECOND EDITION • 2027</div><h1>ELSHOROUK<br><span>CHAMPIONS CUP</span></h1><p>من هنا تبدأ المنافسة، وهنا يُكتب تاريخ الأبطال. تابع الفرق والمباريات والنتائج والإحصائيات في مكان واحد.</p><div class="hero-actions"><a class="btn" href="#teams">استكشف البطولة</a><a class="btn ghost" href="#join">سجّل فريقك</a></div><p class="tagline">ONE CUP. ONE CHAMPION. ONE LEGACY.</p></div>
 <div class="wrap stats"><div class="stat"><b id="teamCount">0</b><span>فرق مشاركة</span></div><div class="stat"><b id="matchCount">0</b><span>مباريات مسجلة</span></div><div class="stat"><b id="playedCount">0</b><span>مباريات انتهت</span></div><div class="stat"><b id="goalCount">0</b><span>أهداف مسجلة</span></div></div>
