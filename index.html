@@ -97,32 +97,7 @@ footer{border-top:1px solid var(--line);padding:30px 12px;text-align:center;colo
 </style>
 
 
-<script>
-(function(){
-  const target = new Date('2027-03-19T13:00:00+02:00').getTime();
 
-  function updateCountdown(){
-    const diff = target - Date.now();
-
-    if(diff <= 0){
-      document.getElementById('cdDays').textContent = '00';
-      document.getElementById('cdHours').textContent = '00';
-      document.getElementById('cdMinutes').textContent = '00';
-      document.getElementById('cdSeconds').textContent = '00';
-      document.getElementById('cdMessage').textContent = '🏆 انطلقت البطولة!';
-      return;
-    }
-
-    document.getElementById('cdDays').textContent = Math.floor(diff / 86400000);
-    document.getElementById('cdHours').textContent = Math.floor((diff % 86400000) / 3600000);
-    document.getElementById('cdMinutes').textContent = Math.floor((diff % 3600000) / 60000);
-    document.getElementById('cdSeconds').textContent = Math.floor((diff % 60000) / 1000);
-  }
-
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-})();
-</script>
  
  
  
@@ -163,6 +138,36 @@ footer{border-top:1px solid var(--line);padding:30px 12px;text-align:center;colo
 
   <p id="cdMessage">الجمعة 19 مارس 2027 | الساعة 1:00 ظهرًا</p>
 </section>
+
+
+
+<script>
+(function(){
+  const target = new Date('2027-03-19T13:00:00+02:00').getTime();
+
+  function updateCountdown(){
+    const diff = target - Date.now();
+
+    if(diff <= 0){
+      document.getElementById('cdDays').textContent = '00';
+      document.getElementById('cdHours').textContent = '00';
+      document.getElementById('cdMinutes').textContent = '00';
+      document.getElementById('cdSeconds').textContent = '00';
+      document.getElementById('cdMessage').textContent = '🏆 انطلقت البطولة!';
+      return;
+    }
+
+    document.getElementById('cdDays').textContent = Math.floor(diff / 86400000);
+    document.getElementById('cdHours').textContent = Math.floor((diff % 86400000) / 3600000);
+    document.getElementById('cdMinutes').textContent = Math.floor((diff % 3600000) / 60000);
+    document.getElementById('cdSeconds').textContent = Math.floor((diff % 60000) / 1000);
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+})();
+</script>
+
 
  
  <style>
@@ -668,6 +673,9 @@ function selectDivision(division){
 
   if(selector) selector.style.display='none';
 
+const countdown = document.querySelector('.countdown-section');
+if(countdown) countdown.style.display = 'block';
+ 
 
 const header = document.getElementById('mainHeader');
 if(header) header.style.display = '';
