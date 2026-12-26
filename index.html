@@ -409,6 +409,15 @@ async function save(){
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function id(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function renderPublic(){
+
+const selector = document.getElementById('divisionSelector');
+const site = document.getElementById('publicSite');
+
+if (selector && site && selector.style.display !== 'none') {
+  site.style.display = 'none';
+}
+ 
+ 
  const contact=(data.settings.contact||'01044282744').replace(/\\D/g,'');
  const wa='https://wa.me/'+(contact.startsWith('0')?'20'+contact.slice(1):contact);
  document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>a.href=wa);
