@@ -156,7 +156,7 @@ footer{border-top:1px solid var(--line);padding:30px 12px;text-align:center;colo
  
  
  
- <div class="wrap nav">
+ <div class="wrap nav" id="mainHeader" style="display:none;">
 <a class="brand" href="#top">🏆 ELSHOROUK <span>CHAMPIONS CUP</span></a>
 <nav><a href="#teams">الفرق</a><a href="#table">الترتيب</a><a href="#matches">المباريات</a><a href="#scorers">الهدافون</a><a href="#awards">الجوائز</a><a href="#news">الأخبار</a></nav>
 <div class="nav-actions"><button class="btn small ghost" id="adminOpen">لوحة الإدارة</button></div>
@@ -632,6 +632,11 @@ function selectDivision(division){
 
   if(selector) selector.style.display='none';
 
+
+const header = document.getElementById('mainHeader');
+if(header) header.style.display = '';
+
+ 
 const btn=document.getElementById('changeDivisionBtn');
 if(btn) btn.style.display='block';
 
