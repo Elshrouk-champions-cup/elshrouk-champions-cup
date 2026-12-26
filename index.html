@@ -670,5 +670,218 @@ if(btn) btn.style.display='block';
 </script>
 
 
+<style>
+#backToTop {
+  position: fixed;
+  bottom: 22px;
+  left: 20px;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: #d4af37;
+  color: #111;
+  font-size: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 9999;
+  display: none;
+  box-shadow: 0 4px 15px #0005;
+  transition: .25s;
+}
+#backToTop:hover {
+  transform: translateY(-5px);
+  background: #f1d36b;
+}
+</style>
+
+<button id="backToTop" aria-label="العودة لأعلى الصفحة">↑</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('backToTop');
+
+  window.addEventListener('scroll', function(){
+    btn.style.display = window.scrollY > 300 ? 'block' : 'none';
+  });
+
+  btn.addEventListener('click', function(){
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+})();
+</script>
+ 
+
+
+
+
+
+
+
+
+<style>
+#cupLoader {
+  position: fixed;
+  inset: 0;
+  background: #080d12;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .5s, visibility .5s;
+}
+#cupLoader.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+.cup-loader-trophy {
+  font-size: 65px;
+  animation: trophyPulse 1.2s infinite alternate;
+}
+.cup-loader-title {
+  color: #d4af37;
+  font-size: 19px;
+  font-weight: 900;
+  margin-top: 18px;
+  text-align: center;
+}
+.cup-loader-line {
+  width: 150px;
+  height: 4px;
+  background: #333;
+  border-radius: 10px;
+  margin-top: 22px;
+  overflow: hidden;
+}
+.cup-loader-line::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: #d4af37;
+  animation: loaderMove 1s infinite;
+}
+@keyframes trophyPulse {
+  to { transform: scale(1.15); }
+}
+@keyframes loaderMove {
+  from { transform: translateX(-150px); }
+  to { transform: translateX(150px); }
+}
+</style>
+
+<div id="cupLoader">
+  <div class="cup-loader-trophy">🏆</div>
+  <div class="cup-loader-title">
+    ELSHOROUK CHAMPIONS CUP
+    <div style="font-size:12px;color:white;margin-top:8px">
+      SEASON 2027
+    </div>
+  </div>
+  <div class="cup-loader-line"></div>
+</div>
+
+<script>
+window.addEventListener('load', function(){
+  const loader = document.getElementById('cupLoader');
+  setTimeout(function(){
+    loader.classList.add('hide');
+    setTimeout(function(){
+      loader.remove();
+    }, 600);
+  }, 500);
+});
+</script>
+
+
+
+
+
+
+
+
+
+<style>
+#fullscreenBtn {
+  position: fixed;
+  right: 18px;
+  bottom: 85px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #d4af37;
+  border-radius: 50%;
+  background: #111;
+  color: #d4af37;
+  font-size: 23px;
+  cursor: pointer;
+  z-index: 9998;
+  box-shadow: 0 4px 15px #0005;
+}
+</style>
+
+<button id="fullscreenBtn" title="ملء الشاشة">⛶</button>
+
+<script>
+(function(){
+  const btn = document.getElementById('fullscreenBtn');
+
+  btn.addEventListener('click', async function(){
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch(e) {
+      alert('ملء الشاشة غير مدعوم في هذا المتصفح');
+    }
+  });
+})();
+</script>
+
+
+
+
+<style>
+button, .btn {
+  transition: transform .18s ease, filter .18s ease;
+}
+button:active, .btn:active {
+  transform: scale(.94);
+  filter: brightness(1.2);
+}
+</style>
+
+
+
+
+
+
+
+
+
+ <style>
+body {
+  background-image:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(212,175,55,.07),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(212,175,55,.05),
+      transparent 35%
+    );
+  background-attachment: fixed;
+}
+</style>
+
+
+ 
  
 </body></html>
