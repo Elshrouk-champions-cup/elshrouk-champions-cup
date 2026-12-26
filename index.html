@@ -882,6 +882,156 @@ body {
 </style>
 
 
+
+<style>
+.cup-reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.cup-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cup-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+</style>
+
+<script>
+(function(){
+  const sections = document.querySelectorAll(
+    'main section, #publicSite section'
+  );
+
+  if(!('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  sections.forEach(section => {
+    section.classList.add('cup-reveal');
+    observer.observe(section);
+  });
+})();
+</script>
+
+ <style>
+#cupAnimatedBg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 30%, #d4af3718, transparent 45%),
+    radial-gradient(ellipse at 80% 70%, #b8860b12, transparent 45%);
+}
+
+#cupAnimatedBg span {
+  position: absolute;
+  bottom: -30px;
+  width: 4px;
+  height: 4px;
+  background: #e7c75a;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #d4af37;
+  animation: cupFloat linear infinite;
+}
+
+#cupAnimatedBg span:nth-child(1) {left:10%;animation-duration:12s}
+#cupAnimatedBg span:nth-child(2) {left:25%;animation-duration:17s;animation-delay:2s}
+#cupAnimatedBg span:nth-child(3) {left:40%;animation-duration:14s;animation-delay:4s}
+#cupAnimatedBg span:nth-child(4) {left:60%;animation-duration:19s;animation-delay:1s}
+#cupAnimatedBg span:nth-child(5) {left:75%;animation-duration:13s;animation-delay:3s}
+#cupAnimatedBg span:nth-child(6) {left:90%;animation-duration:16s;animation-delay:5s}
+
+@keyframes cupFloat {
+  0% {transform:translateY(0) scale(.5);opacity:0}
+  20% {opacity:.8}
+  80% {opacity:.6}
+  100% {transform:translateY(-110vh) scale(1.5);opacity:0}
+}
+</style>
+
+<div id="cupAnimatedBg">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+
+
+
+
+
+
+
+<style>
+.cup-smooth-section {
+  animation: cupSectionEnter .55s ease both;
+}
+
+@keyframes cupSectionEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+button, .btn {
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+button:active, .btn:active {
+  transform: scale(.96);
+}
+</style>
+
+<script>
+(function(){
+  const observer = new MutationObserver(() => {
+    document.querySelectorAll(
+      '#publicSite section:not(.cup-smooth-section), #adminContent > *:not(.cup-smooth-section)'
+    ).forEach(el => {
+      el.classList.add('cup-smooth-section');
+    });
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+})();
+</script>
+
+
+
+
+
+
+
+
+
  
  
 </body></html>
