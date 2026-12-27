@@ -601,7 +601,6 @@ sb.channel('tournament-live')
 
 <script>
 
-
 function backToDivisions(){
   divisions[activeDivision]=data;
 
@@ -618,17 +617,15 @@ function backToDivisions(){
   if(selector) selector.style.display='block';
   if(btn) btn.style.display='none';
 
-  const juniorsCountdown=document.getElementById('juniorsCountdown');
-  const seniorsCountdown=document.getElementById('seniorsCountdown');
+  const j=document.getElementById('juniorsCountdown');
+  const s=document.getElementById('seniorsCountdown');
 
-  if(juniorsCountdown) juniorsCountdown.style.display='none';
-  if(seniorsCountdown) seniorsCountdown.style.display='none';
+  if(j) j.style.display='none';
+  if(s) s.style.display='none';
 
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-
- 
 function selectDivision(division){
   if(division!=='seniors' && division!=='juniors') return;
 
@@ -646,6 +643,7 @@ function selectDivision(division){
   const message=document.getElementById('divisionMessage');
 
   if(site) site.style.display='block';
+  if(selector) selector.style.display='none';
 
   if(message){
     message.textContent=division==='seniors'
@@ -653,27 +651,22 @@ function selectDivision(division){
       : 'تم اختيار بطولة الناشئين';
   }
 
-  if(selector) selector.style.display='none';
+  const j=document.getElementById('juniorsCountdown');
+  const s=document.getElementById('seniorsCountdown');
 
-  const juniorsCountdown=document.getElementById('juniorsCountdown');
-  const seniorsCountdown=document.getElementById('seniorsCountdown');
-
-  if(juniorsCountdown)
-    juniorsCountdown.style.display=division==='juniors'?'block':'none';
-
-  if(seniorsCountdown)
-    seniorsCountdown.style.display=division==='seniors'?'block':'none';
+  if(j) j.style.display=division==='juniors'?'block':'none';
+  if(s) s.style.display=division==='seniors'?'block':'none';
 
   const header=document.getElementById('mainHeader');
   if(header) header.style.display='';
 
   const btn=document.getElementById('changeDivisionBtn');
   if(btn) btn.style.display='block';
-}
- 
+
   renderPublic();
 
-  if(document.getElementById('adminPanel').classList.contains('show')){
+  const admin=document.getElementById('adminPanel');
+  if(admin && admin.classList.contains('show')){
     renderAdmin();
   }
 
@@ -681,8 +674,8 @@ function selectDivision(division){
 
   window.scrollTo({top:0,behavior:'smooth'});
 }
-</script>
 
+</script>
 
 <style>
 #backToTop {
