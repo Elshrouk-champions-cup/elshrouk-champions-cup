@@ -113,60 +113,61 @@ footer{border-top:1px solid var(--line);padding:30px 12px;text-align:center;colo
 </div></header>
 
 
-<section class="countdown-section">
+<section class="countdown-section" id="juniorsCountdown" style="display:none">
   <h2>🏆 ELSHOROUK CHAMPIONS CUP 2027</h2>
   <p>الوقت المتبقي على انطلاق بطولة الصغيرين</p>
-
   <div class="countdown-grid">
-    <div class="countdown-box">
-      <strong id="cdDays">00</strong>
-      <span>يوم</span>
-    </div>
-
-    <div class="countdown-box">
-      <strong id="cdHours">00</strong>
-      <span>ساعة</span>
-    </div>
-
-    <div class="countdown-box">
-      <strong id="cdMinutes">00</strong>
-      <span>دقيقة</span>
-    </div>
-
-    <div class="countdown-box">
-      <strong id="cdSeconds">00</strong>
-      <span>ثانية</span>
-    </div>
+    <div class="countdown-box"><strong id="jDays">00</strong><span>يوم</span></div>
+    <div class="countdown-box"><strong id="jHours">00</strong><span>ساعة</span></div>
+    <div class="countdown-box"><strong id="jMinutes">00</strong><span>دقيقة</span></div>
+    <div class="countdown-box"><strong id="jSeconds">00</strong><span>ثانية</span></div>
   </div>
-
-  <p id="cdMessage">السبت 23 يناير 2027 | الساعة 2:00 ظهرًا</p>
+  <p>السبت 23 يناير 2027 | الساعة 2:00 ظهرًا</p>
 </section>
 
+<section class="countdown-section" id="seniorsCountdown" style="display:none">
+  <h2>🏆 ELSHOROUK CHAMPIONS CUP 2027</h2>
+  <p>الوقت المتبقي على انطلاق بطولة الكبار</p>
+  <div class="countdown-grid">
+    <div class="countdown-box"><strong id="sDays">00</strong><span>يوم</span></div>
+    <div class="countdown-box"><strong id="sHours">00</strong><span>ساعة</span></div>
+    <div class="countdown-box"><strong id="sMinutes">00</strong><span>دقيقة</span></div>
+    <div class="countdown-box"><strong id="sSeconds">00</strong><span>ثانية</span></div>
+  </div>
+  <p>الجمعة 19 مارس 2027 | الساعة 1:00 ظهرًا</p>
+</section>
 
 <script>
 (function(){
-  const target = new Date('2027-01-23T14:00:00+02:00').getTime();
 
-  function updateCountdown(){
-    const diff = target - Date.now();
+  function startCountdown(prefix, date, message){
+    const target = new Date(date).getTime();
 
-    if(diff <= 0){
-      document.getElementById('cdDays').textContent = '00';
-      document.getElementById('cdHours').textContent = '00';
-      document.getElementById('cdMinutes').textContent = '00';
-      document.getElementById('cdSeconds').textContent = '00';
-      document.getElementById('cdMessage').textContent = '🏆 انطلقت بطولة الصغيرين!';
-      return;
+    function update(){
+      const diff = Math.max(0, target - Date.now());
+
+      const values = {
+        Days: Math.floor(diff / 86400000),
+        Hours: Math.floor((diff % 86400000) / 3600000),
+        Minutes: Math.floor((diff % 3600000) / 60000),
+        Seconds: Math.floor((diff % 60000) / 1000)
+      };
+
+      Object.keys(values).forEach(key => {
+        const element = document.getElementById(prefix + key);
+        if(element){
+          element.textContent = String(values[key]).padStart(2,'0');
+        }
+      });
     }
 
-    document.getElementById('cdDays').textContent = Math.floor(diff / 86400000);
-    document.getElementById('cdHours').textContent = Math.floor((diff % 86400000) / 3600000);
-    document.getElementById('cdMinutes').textContent = Math.floor((diff % 3600000) / 60000);
-    document.getElementById('cdSeconds').textContent = Math.floor((diff % 60000) / 1000);
+    update();
+    setInterval(update, 1000);
   }
 
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
+  startCountdown('j', '2027-01-23T14:00:00+02:00');
+  startCountdown('s', '2027-03-19T13:00:00+02:00');
+
 })();
 </script>
 
@@ -617,6 +618,12 @@ function backToDivisions(){
   if(selector) selector.style.display='block';
   if(btn) btn.style.display='none';
 
+  const juniorsCountdown=document.getElementById('juniorsCountdown');
+  const seniorsCountdown=document.getElementById('seniorsCountdown');
+
+  if(juniorsCountdown) juniorsCountdown.style.display='none';
+  if(seniorsCountdown) seniorsCountdown.style.display='none';
+
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -648,17 +655,21 @@ function selectDivision(division){
 
   if(selector) selector.style.display='none';
 
-const countdown = document.querySelector('.countdown-section');
-if(countdown) countdown.style.display = 'block';
- 
+  const juniorsCountdown=document.getElementById('juniorsCountdown');
+  const seniorsCountdown=document.getElementById('seniorsCountdown');
 
-const header = document.getElementById('mainHeader');
-if(header) header.style.display = '';
+  if(juniorsCountdown)
+    juniorsCountdown.style.display=division==='juniors'?'block':'none';
 
- 
-const btn=document.getElementById('changeDivisionBtn');
-if(btn) btn.style.display='block';
+  if(seniorsCountdown)
+    seniorsCountdown.style.display=division==='seniors'?'block':'none';
 
+  const header=document.getElementById('mainHeader');
+  if(header) header.style.display='';
+
+  const btn=document.getElementById('changeDivisionBtn');
+  if(btn) btn.style.display='block';
+}
  
   renderPublic();
 
