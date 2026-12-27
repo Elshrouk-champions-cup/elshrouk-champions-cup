@@ -115,7 +115,7 @@ footer{border-top:1px solid var(--line);padding:30px 12px;text-align:center;colo
 
 <section class="countdown-section">
   <h2>🏆 ELSHOROUK CHAMPIONS CUP 2027</h2>
-  <p>الوقت المتبقي على انطلاق البطولة</p>
+  <p>الوقت المتبقي على انطلاق بطولة الصغيرين</p>
 
   <div class="countdown-grid">
     <div class="countdown-box">
@@ -139,14 +139,13 @@ footer{border-top:1px solid var(--line);padding:30px 12px;text-align:center;colo
     </div>
   </div>
 
-  <p id="cdMessage">الجمعة 19 مارس 2027 | الساعة 1:00 ظهرًا</p>
+  <p id="cdMessage">السبت 23 يناير 2027 | الساعة 2:00 ظهرًا</p>
 </section>
-
 
 
 <script>
 (function(){
-  const target = new Date('2027-03-19T13:00:00+02:00').getTime();
+  const target = new Date('2027-01-23T14:00:00+02:00').getTime();
 
   function updateCountdown(){
     const diff = target - Date.now();
@@ -156,7 +155,7 @@ footer{border-top:1px solid var(--line);padding:30px 12px;text-align:center;colo
       document.getElementById('cdHours').textContent = '00';
       document.getElementById('cdMinutes').textContent = '00';
       document.getElementById('cdSeconds').textContent = '00';
-      document.getElementById('cdMessage').textContent = '🏆 انطلقت البطولة!';
+      document.getElementById('cdMessage').textContent = '🏆 انطلقت بطولة الصغيرين!';
       return;
     }
 
@@ -170,7 +169,6 @@ footer{border-top:1px solid var(--line);padding:30px 12px;text-align:center;colo
   setInterval(updateCountdown, 1000);
 })();
 </script>
-
 
  
  <style>
